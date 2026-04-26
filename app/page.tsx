@@ -1,113 +1,92 @@
-import Image from 'next/image';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  const experiencias = [
+    { n: 'Selva SP', t: 'AVENTURA', p: 'R$ 250', img: '/DSC_0205.jpg', link: '/selva-sp' },
+    { n: 'Vivant SP', t: 'NÁUTICA', p: 'R$ 600', img: '/vivant1.jpg', link: '/vivant-sp' },
+    { n: 'Abelha Mondury', t: 'SABERES', p: 'R$ 350', img: '/mondury.jpg', link: '/abelha-mondury' },
+    { n: 'Resort Rincão', t: 'ESTADIA', p: 'R$ 800', img: '/rincao resort.webp', link: '/resort-rincao' }
+  ];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <div style={{ backgroundColor: '#FDFCFB', minHeight: '100vh', fontFamily: 'serif', color: '#2D3A3A', margin: 0, padding: 0 }}>
+      
+      {/* HEADER COM LINKS PARA AS PÁGINAS QUE VOCÊ CRIOU */}
+      <header style={{ backgroundColor: 'white', padding: '15px 50px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 15px rgba(0,0,0,0.05)', position: 'sticky', top: 0, zIndex: 100 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
+          <img src="/logo1.png" alt="Logo" style={{ height: '70px', width: 'auto', cursor: 'pointer' }} onClick={() => window.location.href = '/'} />
+          
+          {/* MENU DE NAVEGAÇÃO QUE ESTAVA FALTANDO */}
+          <nav style={{ display: 'flex', gap: '20px', fontFamily: 'sans-serif', fontSize: '12px', fontWeight: 'bold', color: '#3E5641' }}>
+            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/eventos'}>EVENTOS</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/resort-rincao'}>ESTADIA</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/selva-sp'}>EXPERIÊNCIAS</span>
+          </nav>
         </div>
-      </div>
 
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 before:lg:h-[360px] z-[-1]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
+        <button 
+          onClick={() => window.open('https://wa.me/seunumeroaqui', '_blank')}
+          style={{ backgroundColor: '#BC6C25', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '50px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'sans-serif' }}>
+          WhatsApp
+        </button>
+      </header>
 
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
+      {/* HERO SECTION */}
+      <section style={{ position: 'relative', height: '550px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <img src="/Fundo site.jpg" style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.7)', zIndex: 0 }} alt="Fundo" />
+        <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', color: 'white' }}>
+          <h1 style={{ fontSize: '62px', margin: 0, fontWeight: 'bold' }}>São Paulo como você nunca viu.</h1>
+          <p style={{ fontSize: '26px', fontStyle: 'italic', marginTop: '15px' }}>O seu refúgio, é aqui.</p>
+        </div>
+      </section>
 
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
+      {/* CURADORIA */}
+      <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '80px 20px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+          <h3 style={{ color: '#3E5641', fontSize: '38px', marginBottom: '10px' }}>Seleção</h3>
+          <div style={{ width: '70px', height: '3px', backgroundColor: '#BC6C25', margin: '0 auto' }}></div>
+        </div>
 
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Explore the Next.js 13 playground.
-          </p>
-        </a>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '40px' }}>
+          {experiencias.map((item) => (
+            <div 
+              key={item.n} 
+              onClick={() => window.location.href = item.link}
+              style={{ backgroundColor: 'white', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.08)', cursor: 'pointer', transition: '0.3s' }}
+              onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-10px)'}
+              onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            >
+              <div style={{ height: '260px', position: 'relative' }}>
+                <img src={item.img} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={item.n} />
+                <span style={{ position: 'absolute', top: '20px', right: '20px', backgroundColor: 'rgba(255,255,255,0.95)', padding: '6px 16px', borderRadius: '50px', fontSize: '11px', fontWeight: 'bold', color: '#3E5641', fontFamily: 'sans-serif' }}>{item.t}</span>
+              </div>
+              <div style={{ padding: '30px', textAlign: 'center' }}>
+                <h4 style={{ color: '#3E5641', fontSize: '24px', margin: '0 0 10px 0' }}>{item.n}</h4>
+                <p style={{ fontSize: '28px', fontWeight: 'bold', margin: '0 0 25px 0' }}>{item.p}</p>
+                <div style={{ width: '100%', backgroundColor: '#3E5641', color: 'white', padding: '15px', borderRadius: '15px', fontWeight: 'bold', fontSize: '14px', fontFamily: 'sans-serif', textAlign: 'center' }}>
+                  VER DETALHES
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
 
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+      {/* FOOTER */}
+      <footer style={{ backgroundColor: '#1B261D', color: 'rgba(255,255,255,0.6)', padding: '80px 20px', textAlign: 'center' }}>
+        <p style={{ fontSize: '26px', color: 'white', fontStyle: 'italic', marginBottom: '10px' }}>Território Reserva SP</p>
+        <p style={{ fontSize: '11px', letterSpacing: '4px', fontWeight: 'bold', fontFamily: 'sans-serif' }}>CURADORIA E VALIDAÇÃO HUMANA</p>
+      </footer>
+    </div>
   );
 }
