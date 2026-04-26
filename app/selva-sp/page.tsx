@@ -12,8 +12,7 @@ export default function SelvaSP() {
 
   const irParaCheckout = () => {
     if (!diaSelecionado) return alert("Por favor, selecione um dia no calendário.");
-    const dataFormatada = `2026-04-${diaSelecionado.toString().padStart(2, '0')}`;
-    window.location.href = `/checkout?exp=${encodeURIComponent(nomeExp)}&date=${dataFormatada}`;
+    const dataFormatada = `2026-04-${String(diaSelecionado).padStart(2, '0')}`;    window.location.href = `/checkout?exp=${encodeURIComponent(nomeExp)}&date=${dataFormatada}`;
   };
 
   return (
