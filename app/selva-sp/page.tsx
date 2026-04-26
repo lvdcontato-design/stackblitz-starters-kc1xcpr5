@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 export default function SelvaSP() {
   const [mounted, setMounted] = useState(false);
-  const [diaSelecionado, setDiaSelecionado] = useState(null);
+  const [diaSelecionado, setDiaSelecionado] = useState<number | null>(null);
   const nomeExp = "SELVA SP | RAFTING E ECOTURISMO NO RIO CAPIVARI";
   const whatsappLink = "https://wa.me/5511911488324";
 

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 export default function RincaoResort() {
   const [mounted, setMounted] = useState(false);
-  const [diaSelecionado, setDiaSelecionado] = useState(null);
+  const [diaSelecionado, setDiaSelecionado] = useState<number | null>(null);
   const nomeExp = "RINCÃO RESORT | HOSPEDAGEM E LAZER PARA FAMÍLIA";
   const whatsappLink = "https://wa.me/5511911488324";
 

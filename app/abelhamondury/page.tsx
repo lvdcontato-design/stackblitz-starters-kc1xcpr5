@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 export default function MonduryBee() {
   const [mounted, setMounted] = useState(false);
-  const [diaSelecionado, setDiaSelecionado] = useState(null);
+  const [diaSelecionado, setDiaSelecionado] = useState<number | null>(null);
   const nomeExp = "MONDURY BEE (SABERES LOCAIS) | ROTEIRO JACEGUAVA";
   const whatsappLink = "https://wa.me/5511911488324";
 
