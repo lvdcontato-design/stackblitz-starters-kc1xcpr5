@@ -12,7 +12,7 @@ export default function Home() {
   if (!mounted) return null;
 
   const experiencias = [
-    { n: 'Selva SP', t: 'AVENTURA', p: 'R$ 250', img: '/DSC_0205.jpg', link: '/selva-sp' },
+    { n: 'Selva SP', t: 'AVENTURAS', p: 'R$ 250', img: '/DSC_0205.jpg', link: '/selva-sp' },
     { n: 'Vivant SP', t: 'NÁUTICA', p: 'R$ 600', img: '/vivant1.jpg', link: '/vivant-sp' },
     { n: 'Abelha Mondury', t: 'SABERES', p: 'R$ 350', img: '/mondury.jpg', link: '/abelha-mondury' },
     { n: 'Resort Rincão', t: 'ESTADIA', p: 'R$ 800', img: '/rincao resort.webp', link: '/resort-rincao' }
