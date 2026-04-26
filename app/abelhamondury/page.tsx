@@ -12,9 +12,13 @@ export default function MonduryBee() {
 
   const irParaCheckout = () => {
     if (!diaSelecionado) return alert("Por favor, selecione um dia no calendário.");
-    const dataFormatada = `2026-04-${String(diaSelecionado).padStart(2, '0')}`;    window.location.href = `/checkout?exp=${encodeURIComponent(nomeExp)}&date=${dataFormatada}`;
+    
+    // Convertendo para String de forma segura para o TypeScript
+    const diaStr = String(diaSelecionado).padStart(2, '0');
+    const dataFormatada = `2026-04-${diaStr}`;
+    
+    window.location.href = `/checkout?exp=${encodeURIComponent(nomeExp)}&date=${dataFormatada}`;
   };
-
   return (
     <div style={{ backgroundColor: '#F7F6F2', minHeight: '100vh', fontFamily: 'serif', color: '#2D3A3A' }}>
       
