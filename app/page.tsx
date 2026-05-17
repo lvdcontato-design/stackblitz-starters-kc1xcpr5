@@ -28,9 +28,9 @@ export default function Home() {
           
           {/* MENU DE NAVEGAÇÃO QUE ESTAVA FALTANDO */}
           <nav style={{ display: 'flex', gap: '20px', fontFamily: 'sans-serif', fontSize: '12px', fontWeight: 'bold', color: '#3E5641' }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/eventos'}>EVENTOS</span>
-            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/resort-rincao'}>ESTADIA</span>
-            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/selva-sp'}>EXPERIÊNCIAS</span>
+          // Altere as linhas do menu no app/page.tsx para incluir o caminho correto:
+<span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/resort-rincao'}>ESTADIA</span>
+<span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/selva-sp'}>EXPERIÊNCIAS</span>
           </nav>
         </div>
 
