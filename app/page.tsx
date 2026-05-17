@@ -11,31 +11,31 @@ export default function Home() {
 
   if (!mounted) return null;
 
+  // OS LINKS FORAM ATUALIZADOS AQUI PARA O CAMINHO /experiencias/
   const experiencias = [
-    { n: 'Selva SP', t: 'AVENTURAS', p: 'R$ 250', img: '/DSC_0205.jpg', link: '/selva-sp' },
-    { n: 'Vivant SP', t: 'NÁUTICA', p: 'R$ 600', img: '/vivant1.jpg', link: '/vivant-sp' },
-    { n: 'Abelha Mondury', t: 'SABERES', p: 'R$ 350', img: '/mondury.jpg', link: '/abelha-mondury' },
-    { n: 'Resort Rincão', t: 'ESTADIA', p: 'R$ 800', img: '/rincao resort.webp', link: '/resort-rincao' }
+    { n: 'Selva SP', t: 'AVENTURAS', p: 'R$ 250', img: '/DSC_0205.jpg', link: '/experiencias/selva-sp' },
+    { n: 'Vivant SP', t: 'NÁUTICA', p: 'R$ 600', img: '/vivant1.jpg', link: '/experiencias/vivant-sp' },
+    { n: 'Abelha Mondury', t: 'SABERES', p: 'R$ 350', img: '/mondury.jpg', link: '/experiencias/abelhamondury' },
+    { n: 'Resort Rincão', t: 'ESTADIA', p: 'R$ 800', img: '/rincao resort.webp', link: '/experiencias/resort-rincao' }
   ];
 
   return (
     <div style={{ backgroundColor: '#FDFCFB', minHeight: '100vh', fontFamily: 'serif', color: '#2D3A3A', margin: 0, padding: 0 }}>
       
-      {/* HEADER COM LINKS PARA AS PÁGINAS QUE VOCÊ CRIOU */}
+      {/* HEADER */}
       <header style={{ backgroundColor: 'white', padding: '15px 50px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', boxShadow: '0 2px 15px rgba(0,0,0,0.05)', position: 'sticky', top: 0, zIndex: 100 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '30px' }}>
           <img src="/logo1.png" alt="Logo" style={{ height: '70px', width: 'auto', cursor: 'pointer' }} onClick={() => window.location.href = '/'} />
           
-          {/* MENU DE NAVEGAÇÃO QUE ESTAVA FALTANDO */}
+          {/* MENU DE NAVEGAÇÃO LIMPO E CORRIGIDO */}
           <nav style={{ display: 'flex', gap: '20px', fontFamily: 'sans-serif', fontSize: '12px', fontWeight: 'bold', color: '#3E5641' }}>
-          // Altere as linhas do menu no app/page.tsx para incluir o caminho correto:
-<span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/resort-rincao'}>ESTADIA</span>
-<span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/selva-sp'}>EXPERIÊNCIAS</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/resort-rincao'}>ESTADIA</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => window.location.href = '/experiencias/selva-sp'}>EXPERIÊNCIAS</span>
           </nav>
         </div>
 
         <button 
-          onClick={() => window.open('https://wa.me/seunumeroaqui', '_blank')}
+          onClick={() => window.open('https://wa.me/5511911488324', '_blank')}
           style={{ backgroundColor: '#BC6C25', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '50px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', fontFamily: 'sans-serif' }}>
           WhatsApp
         </button>
